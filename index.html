@@ -53,6 +53,14 @@
     }
     .download:hover { background: #0b483a }
     .hint { text-align: center; margin: 10px 0 24px }
+    .share { margin: 0 0 18px; display: grid; gap: 8px; justify-items: center }
+    .share code { max-width: 100%; font-size: 13px; user-select: all; -webkit-user-select: all }
+    .share button { background: #edf6ef; color: #105949; border: 1px solid #cfe1d6;
+      font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+      min-height: 44px; padding: 6px 24px; border-radius: 12px }
+    .share button:focus-visible { outline: 3px solid #b87612; outline-offset: 4px }
+    .share button:hover { background: #dceee2 }
+    .share[hidden], .share button[hidden] { display: none }
     section { border-block: 1px solid #e3ebe6; padding: 20px 0; font-size: 15px }
     ol { padding-left: 1.4em }
     li::marker { color: #207056; font-weight: 700 }
@@ -70,7 +78,7 @@
   </style>
 </head>
 <body>
-  <!-- 更新时全局替换版本号 0.2.14，再核对文件大小与 SHA-256。自动下载与手动下载共用同一个链接。 -->
+  <!-- 更新时全局替换版本号 0.2.15，再核对文件大小与 SHA-256。自动下载与手动下载共用同一个链接。 -->
   <main>
     <header>
       <svg viewBox="0 0 96 96" aria-hidden="true">
@@ -82,17 +90,21 @@
       </svg>
       <div>
         <h1>清禾抓鬼</h1>
-        <p>安卓测试版 · v0.2.14</p>
+        <p>安卓测试版 · v0.2.15</p>
       </div>
     </header>
     <p class="requirements">适用于 Android 11 及以上版本。仅支持游戏包名 <code>com.netease.my</code>。助手无需登录。</p>
-    <a class="download" id="apk" href="https://github.com/xiaolong0518/qinghe-ghost-releases/releases/download/v0.2.14/qinghe-zhuagui-0.2.14.apk" download>
+    <a class="download" id="apk" href="https://github.com/xiaolong0518/qinghe-ghost-releases/releases/download/v0.2.15/qinghe-zhuagui-0.2.15.apk" download>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
       </svg>
       下载 APK · 49 MB
     </a>
     <p class="hint">如果没有自动下载，请点上方按钮。<br>微信内打不开时，请用手机浏览器打开本页。</p>
+    <div class="share">
+      <code id="share-url">https://xiaolong0518.github.io/qinghe-ghost-releases/</code>
+      <button id="copy-link" type="button" hidden aria-live="polite">复制下载网址</button>
+    </div>
     <section>
       <h2>安装与使用</h2>
       <ol>
@@ -106,18 +118,30 @@
         <dt>五人队</dt><dd><strong>点按</strong>「抓鬼队长」。</dd>
       </dl>
       <p>队长自动补双、接普通捉鬼任务并续轮。要停止运行，回到助手再点一次当前角色。</p>
+      <p class="limits">退出游戏后需要本人重新登录。若掉队，请先归队，再由队长展开「队伍」栏。换号或换队长前，请先停止助手，确认新身份后再启动。</p>
       <p class="limits">连续三次未接到任务时，助手会暂停接取。请队长确认全员已归队，在主界面切到「任务」，再重新展开队伍栏。</p>
       <p class="limits">三人队遇到经验折扣提醒时，等待倒计时结束即可。离队、换队长或登录验证需自行处理。五人实机联动和整夜运行仍待验证。</p>
     </section>
     <footer>
-      <a href="https://github.com/xiaolong0518/qinghe-ghost-releases/releases/tag/v0.2.14">查看 GitHub 版本页</a>
+      <a href="https://github.com/xiaolong0518/qinghe-ghost-releases/releases/tag/v0.2.15">查看 GitHub 版本页</a>
       <details>
         <summary>SHA-256 校验值</summary>
-        <code>0c51d31a0ae882e8b156b5151aa062c0dbd452396189650575083098166754db</code>
+        <code>d495ea39a27d09fabcab30a93d15f0052ef024e380905a14fd298e567dcfc0f2</code>
       </details>
     </footer>
   </main>
   <script>
+    const copyButton = document.getElementById('copy-link');
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      const url = document.getElementById('share-url').textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyButton.textContent = '已复制下载网址';
+      } catch {
+        copyButton.textContent = '请长按上方网址复制';
+      }
+    });
     if (window.self === window.top) document.getElementById('apk').click();
   </script>
 </body>
